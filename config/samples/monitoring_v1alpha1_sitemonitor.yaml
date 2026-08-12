@@ -1,0 +1,21 @@
+apiVersion: monitoring.astonmarty13.dev/v1alpha1
+kind: SiteMonitor
+metadata:
+  name: sitemonitor-sample
+spec:
+  sites:
+    - https://example.com
+    - https://github.com
+    - https://wikipedia.org
+    # .invalid can never resolve, so this row always shows what DOWN looks like.
+    - https://always-down.invalid
+  interval: 30s
+  timeout: 5s
+  replicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
